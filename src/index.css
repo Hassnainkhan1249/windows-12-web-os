@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Acrylic / Mica glass */
+.glass {
+  background: rgba(30, 30, 40, 0.55);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.glass-light {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Hide scrollbars */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Subtle scrollbar */
+.thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.anim-rise { animation: fadeInUp 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-fade { animation: fadeIn 0.3s ease; }
+
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.anim-pop { animation: pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Window shadow */
+.win-shadow {
+  box-shadow: 0 30px 80px -10px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+/* Tile hover */
+.tile-hover {
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tile-hover:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+.tile-hover:active {
+  transform: scale(0.96);
+}
+
+/* Wallpaper - Windows 12 inspired flowing gradient */
+.wallpaper {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(236, 72, 153, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(14, 165, 233, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, rgba(168, 85, 247, 0.35) 0%, transparent 50%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c0a1f 100%);
+}
+
+.wallpaper-light {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(147, 197, 253, 0.55) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(252, 165, 165, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(125, 211, 252, 0.55) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, rgba(216, 180, 254, 0.45) 0%, transparent 50%),
+    linear-gradient(135deg, #e0e7ff 0%, #fce7f3 50%, #dbeafe 100%);
+}
+
+/* Selection box */
+.select-box {
+  background: rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.6);
+}
+
+/* App icon gradient backgrounds */
+.icon-grad {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
